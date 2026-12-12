@@ -11,13 +11,37 @@ Three generals, three arenas, and three jobs for a language model, all through M
 Play with keyboard, controller, or <b>your own hand gestures</b>: train a pose per action and fight with your hands, through the webcam.</p>
 
 <p align="center">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white">
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white">
+  <img alt="Node 22+" src="https://img.shields.io/badge/Node-22%2B-339933?logo=nodedotjs&logoColor=white">
+  <img alt="LLM gateway: Mubit" src="https://img.shields.io/badge/LLM%20gateway-Mubit-6D28D9">
+  <img alt="Plays in the browser" src="https://img.shields.io/badge/plays%20in-the%20browser-informational">
+</p>
+
+<p align="center">
   <a href="#how-a-duel-flows">How a duel flows</a> ·
   <a href="#how-kioku-uses-mubit">How Kioku uses Mubit</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/features.md">Features</a> ·
-  <a href="DEMO_LINK_HERE">Demo</a> ·
   <a href="#run-it">Run it</a>
 </p>
+
+---
+
+## Table of contents
+- [What it is](#what-it-is)
+- [The problem](#the-problem)
+- [How a duel flows](#how-a-duel-flows)
+- [How Kioku uses Mubit](#how-kioku-uses-mubit)
+- [The generals](#the-generals)
+- [Controls](#controls)
+- [Run it](#run-it)
+- [Tests and checks](#tests-and-checks)
+- [Project layout](#project-layout)
+- [Tech stack](#tech-stack)
+- [Roadmap](#roadmap)
+- [Team](#team)
+- [Credits](#credits)
 
 ---
 
@@ -322,9 +346,32 @@ node game/tools/flowperf.mjs       # frame pacing through the whole flow (about 
 | `data/` | `seed.json`, `heldout.json`; `calls.csv` and `eval/` are git-ignored |
 | `docs/` | `architecture.md`, `llm.md`, `story.md`, `features.md`, `walkthrough.md`, `demo-script.md`, `img/` |
 
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Game | Three.js 0.186 with `postprocessing` and N8AO, TypeScript, Vite 8. Runs in the browser, nothing to install. |
+| Hand gestures | MediaPipe Tasks Vision, trained pose per action, processed in the browser (poses and video never leave it) |
+| Server | Node, Express 5, TypeScript (`tsx`). The OpenAI SDK points at the Mubit gateway, so every model call goes through Mubit. |
+| Shared code | A `shared/` workspace for habits, the plan contract, forge validation and levels, used by game and server |
+| Voices | Kokoro (open-source neural text-to-speech), pre-rendered lines plus an optional local sidecar |
+| Tests | Vitest (shared, game and server), Playwright for the full browser pass |
+| Tooling | pnpm workspaces, Node 22+ |
+
+## Roadmap
+
+- [x] Three generals, three arenas, narrated story and voices
+- [x] Generals that study how you fight and come back different every time
+- [x] Keyboard, controller and trainable hand-pose controls
+- [x] Three single-purpose Mubit tasks, with a validator and a rules fallback so the model is never in the frame loop
+- [x] A first adapter trained per task (Qwen3-4B v1)
+- [ ] An adapter that passes its quality bar (the plan task is closest: 75% against an 85% target)
+- [ ] More varied training examples for the two free-text tasks, which are far from their bar
+- [ ] A public demo link
+
 ## Team
 
-Iyad Zuberi ([@IyadZuberi](https://github.com/IyadZuberi)).
+Built by [@IyadZuberi](https://github.com/IyadZuberi).
 
 ## Credits
 
